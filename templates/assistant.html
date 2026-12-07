@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Aira AI | CareNest{% endblock %}
+
+{% block content %}
+
+<p class="eyebrow">YOUR PERSONAL FAMILY COMPANION</p>
+
+<h1>Meet Aira 💚</h1>
+<p class="muted">
+    Your friendly CareNest AI companion. Talk to Aira or ask for help anytime.
+</p>
+
+<section class="panel chat-panel">
+
+    <h2>💬 Aira Assistant</h2>
+    <p class="muted">
+        Ask questions about your family schedule, medicines and daily activities.
+    </p>
+
+    <div id="chatMessages" class="chat-messages" aria-live="polite">
+        <div class="chat-bubble bot">
+            Hello! I'm Aira, your CareNest companion. How can I help you today?
+        </div>
+    </div>
+
+    <form id="chatForm" class="chat-form">
+        <input
+            id="chatInput"
+            placeholder="Ask Aira anything..."
+            autocomplete="off"
+            required
+        >
+        <button type="submit">Send</button>
+    </form>
+
+    <div class="button-row voice-controls">
+        <button type="button" id="voiceInput" class="secondary">
+            🎤 Speak to Aira
+        </button>
+
+        <label class="inline-check">
+            <input type="checkbox" id="speakReplies" checked>
+            Aira speaks replies
+        </label>
+    </div>
+
+    <p id="chatStatus" class="muted" role="status"></p>
+
+</section>
+
+<section class="panel">
+    <h2>🤖 Aira Agent</h2>
+    <p>
+        Let Aira help you organise your day, understand reminders
+        and manage family activities.
+    </p>
+
+    <button
+        type="button"
+        class="button"
+        onclick="document.getElementById('chatInput').value='Plan my day'; document.getElementById('chatForm').requestSubmit();"
+    >
+        ✨ Ask Aira to plan my day
+    </button>
+</section>
+
+<script src="{{ url_for('static', filename='assistant.js') }}"></script>
+
+{% endblock %}

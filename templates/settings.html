@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Settings | CareNest{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h1>⚙️ My Settings</h1>
+    <p class="muted">Manage your personal and emergency information.</p>
+
+    <form method="POST" action="{{ url_for('settings') }}">
+
+        <h2>Personal Information</h2>
+
+        <label>Full Name</label>
+        <input type="text" name="name" value="{{ user.name or '' }}" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" value="{{ user.email or '' }}">
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone" value="{{ user.phone or '' }}">
+
+        <label>Date of Birth</label>
+        <input type="date" name="date_of_birth"
+        value="{{ user.date_of_birth.strftime('%Y-%m-%d') if user.date_of_birth else '' }}">
+
+        <label>Address</label>
+        <textarea name="address" rows="3">{{ user.address or '' }}</textarea>
+
+        <hr>
+
+        <h2>Emergency Contact</h2>
+
+        <label>Contact Person Name</label>
+        <input type="text" name="emergency_contact_name"
+        value="{{ user.emergency_contact_name or '' }}">
+
+        <label>Emergency Contact Phone</label>
+        <input type="tel" name="emergency_contact_phone"
+        value="{{ user.emergency_contact_phone or '' }}">
+
+        <hr>
+
+        <h2>My Family</h2>
+        <p>Your Family Code:</p>
+        <strong>{{ user.family_code }}</strong>
+
+        <hr>
+
+        <button type="submit" class="button">Save My Settings</button>
+
+    </form>
+</section>
+{% endblock %}

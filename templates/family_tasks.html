@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+{% block title %}Family Tasks | CareNest{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">YOUR FAMILY, WORKING TOGETHER</p>
+        <h1>📋 Family Tasks</h1>
+        <p class="muted">Create tasks and share responsibilities with your family.</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="button">← Dashboard</a>
+</div>
+
+<section class="panel">
+    <h2>➕ Add a New Task</h2>
+
+    <form method="POST" action="{{ url_for('family_tasks') }}">
+        <label>Task title</label>
+        <input type="text" name="title" placeholder="Example: Buy groceries" required>
+
+        <label>Description</label>
+        <textarea name="description" placeholder="Enter task details"></textarea>
+
+        <label>Assign to</label>
+        <select name="assigned_to">
+            <option value="">Not assigned</option>
+            {% for member in members %}
+            <option value="{{ member.id }}">{{ member.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Priority</label>
+        <select name="priority">
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+        </select>
+
+        <label>Due date and time</label>
+        <input type="datetime-local" name="due_at">
+
+        <button type="submit" class="button">Add Family Task</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>📝 All Family Tasks</h2>
+
+    {% for task in tasks %}
+    <div class="list-row">
+        <div>
+            <strong>{{ task.title }}</strong>
+            <p>{{ task.description or '' }}</p>
+            <small>
+                Assigned to: {{ task.assignee_name or 'Nobody' }}
+                | Priority: {{ task.priority }}
+                | Status: {{ task.status }}
+            </small>
+            {% if task.due_at %}
+            <p><small>Due: {{ task.due_at }}</small></p>
+            {% endif %}
+        </div>
+
+        <div>
+            <form method="POST"
+                  action="{{ url_for('update_family_task_status', task_id=task.id) }}">
+                <select name="status">
+                    <option value="pending" {% if task.status == 'pending' %}selected{% endif %}>Pending</option>
+                    <option value="in_progress" {% if task.status == 'in_progress' %}selected{% endif %}>In progress</option>
+                    <option value="completed" {% if task.status == 'completed' %}selected{% endif %}>Completed</option>
+                </select>
+                <button type="submit" class="button">Update</button>
+            </form>
+
+            <form method="POST"
+                  action="{{ url_for('delete_family_task', task_id=task.id) }}"
+                  onsubmit="return confirm('Delete this task?');">
+                <button type="submit" class="button">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p class="muted">No family tasks yet. Add your first task above!</p>
+    {% endfor %}
+</section>
+{% endblock %}

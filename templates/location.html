@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Family Location | CareNest{% endblock %}
+{% block content %}
+<p class="eyebrow">FAMILY SAFETY</p>
+<h1>Location sharing</h1>
+<p class="muted">Your browser will ask permission before sharing your current location. Share only when you choose to.</p>
+<div class="panel">
+  <h2>Your location</h2>
+  <div class="button-row">
+    <button id="startSharing" type="button">Start sharing my location</button>
+    <button id="stopSharing" type="button" class="secondary">Stop sharing</button>
+  </div>
+  <p id="locationStatus" class="muted" role="status">Location sharing is currently off until you start it.</p>
+</div>
+<div class="panel">
+  <h2>Family members sharing location</h2>
+  <p class="muted">Only members in your family group who have enabled sharing appear here.</p>
+  <div id="familyLocations" class="location-list">Loading family locations…</div>
+  <div id="map" class="map"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="{{ url_for('static', filename='location.js') }}"></script>
+{% endblock %}

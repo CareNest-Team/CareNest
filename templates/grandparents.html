@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Grandparents | CareNest{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+    <p class="eyebrow">FAMILY CARE</p>
+    <h1>Our Grandparents ❤️</h1>
+    <p>Add and manage grandparents connected to your family.</p>
+</section>
+
+
+<section class="panel">
+    <h2>+ Add a Grandparent</h2>
+    <p>Create a simple account for your grandparent.</p>
+
+    <form action="{{ url_for('add_grandparent') }}" method="POST">
+
+        <label>Grandparent Name</label>
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter grandparent name"
+            required
+        >
+
+        <label>Create Password</label>
+        <input
+            type="password"
+            name="password"
+            placeholder="Minimum 8 characters"
+            minlength="8"
+            required
+        >
+
+        <button type="submit" class="button">
+            + Add Grandparent
+        </button>
+
+    </form>
+</section>
+
+
+<section class="panel">
+    <h2>Connected Grandparents</h2>
+
+    {% for grandparent in grandparents %}
+        <div class="grandparent-family-member">
+
+            {% if grandparent.profile_photo %}
+                <img src="{{ url_for('static', filename=grandparent.profile_photo) }}"
+                     alt="{{ grandparent.name }}">
+            {% else %}
+                <div class="family-avatar">
+                    {{ grandparent.name[0]|upper }}
+                </div>
+            {% endif %}
+
+            <div>
+                <strong>{{ grandparent.name }}</strong>
+                <p>{{ grandparent.email }}</p>
+            </div>
+
+        </div>
+    {% else %}
+        <p>No grandparents added yet. Add your first grandparent above.</p>
+    {% endfor %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+{% block title %}Family Chat | CareNest{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">STAY CONNECTED</p>
+    <h1>💬 Family Chat</h1>
+    <p class="muted">Share messages with your connected family members.</p>
+
+    <div class="chat-messages">
+        {% for msg in messages %}
+            <div class="chat-message">
+                <strong>{{ msg.name }}</strong>
+                <p>{{ msg.message }}</p>
+                <small>{{ msg.created_at }}</small>
+            </div>
+        {% else %}
+            <p class="muted">No messages yet. Start your family conversation!</p>
+        {% endfor %}
+    </div>
+
+    <form action="{{ url_for('send_chat_message') }}" method="POST">
+        <label for="message">Your message</label>
+        <textarea
+            id="message"
+            name="message"
+            rows="3"
+            maxlength="2000"
+            placeholder="Type your message..."
+            required
+        ></textarea>
+        <button type="submit" class="button">Send Message ➤</button>
+    </form>
+
+    <p><a href="{{ url_for('dashboard') }}">← Back to Dashboard</a></p>
+</section>
+{% endblock %}

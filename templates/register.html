@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Register | CareNest{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <p class="eyebrow">GET STARTED</p>
+  <h1>Create your CareNest account</h1>
+  <p class="muted">Create a family or join one using its family code.</p>
+  <form method="post">
+    <label>Full name</label>
+    <input name="name" required maxlength="100" autocomplete="name">
+    <label>Email address</label>
+    <input type="email" name="email" required autocomplete="email">
+    <label>Password (at least 8 characters)</label>
+    <input type="password" name="password" minlength="8" required autocomplete="new-password">
+    <label>Family code (optional)</label>
+    <input name="family_code" maxlength="12" placeholder="Leave blank to create a new family">
+    <button type="submit">Create account</button>
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</section>
+{% endblock %}

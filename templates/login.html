@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+{% block title %}Welcome to CareNest{% endblock %}
+
+{% block content %}
+<section class="login-layout">
+
+  <div class="login-visual">
+    <div class="visual-decoration decoration-one"></div>
+    <div class="visual-decoration decoration-two"></div>
+
+    <div class="visual-content">
+      <span class="visual-label">♡ YOUR FAMILY, YOUR NEST</span>
+
+      <h1>Care begins with <span>togetherness.</span></h1>
+
+      <p>
+        One happy place for your family's health, safety,
+        memories and everyday moments.
+      </p>
+
+      <div class="family-illustration">
+        <div class="illustration-sun">☀</div>
+        <div class="family-people">
+          <div class="person person-one">👩🏻</div>
+          <div class="person person-two">👨🏻</div>
+          <div class="person person-three">👧🏻</div>
+          <div class="person person-four">👵🏻</div>
+          <div class="person person-five">👴🏻</div>
+        </div>
+        <div class="illustration-heart">♥</div>
+        <div class="illustration-ground"></div>
+      </div>
+
+      <div class="visual-features">
+        <div>💊 Medicine care</div>
+        <div>📍 Family safety</div>
+        <div>💬 AI companion</div>
+        <div>📸 Happy memories</div>
+      </div>
+    </div>
+
+    <div class="floating-note note-one">
+      <span>💚</span>
+      <div><strong>Stay connected</strong><small>Your family, always close</small></div>
+    </div>
+
+    <div class="floating-note note-two">
+      <span>✨</span>
+      <div><strong>Every moment matters</strong><small>Care made simpler</small></div>
+    </div>
+  </div>
+
+  <div class="login-side">
+    <div class="login-card">
+      <div class="login-logo">♡</div>
+
+      <p class="eyebrow">WELCOME HOME</p>
+      <h2>Let's get you in!</h2>
+      <p class="login-description">
+        Sign in to your family's little corner of care.
+      </p>
+
+      <form method="post" class="new-login-form">
+        
+<label for="email">Email Address or Grandparent Name</label>
+<input
+    id="email"
+    type="text"
+    name="email"
+    placeholder="Enter email or your name"
+    required
+    autocomplete="username"
+>
+
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          placeholder="Enter your password"
+          required
+          autocomplete="current-password"
+        >
+
+        <button type="submit" class="login-submit">
+          Login to CareNest <span>→</span>
+        </button>
+      </form>
+
+      <div class="login-divider"><span>NEW TO CARENEST?</span></div>
+
+      <a class="create-account-link" href="{{ url_for('register') }}">
+        Create your family account
+      </a>
+
+      <p class="login-bottom">Made with ♡ for every generation</p>
+    </div>
+  </div>
+
+</section>
+{% endblock %}

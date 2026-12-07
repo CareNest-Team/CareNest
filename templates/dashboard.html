@@ -1,0 +1,149 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard | CareNest{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">WELCOME TO YOUR FAMILY SPACE</p>
+    <h1>Hello, {{ session.get('user_name') }}! 💚</h1>
+    <p class="muted">Your family's care, plans and everyday life in one place.</p>
+  </div>
+
+  <div class="family-code">
+    <span>Family code</span>
+    <strong>{{ family_code }}</strong>
+    <small>Share with family members you want to invite.</small>
+  </div>
+</div>
+
+<!-- AI ASSISTANT AND AI AGENT -->
+<section class="panel">
+  <p class="eyebrow">YOUR PERSONAL FAMILY COMPANION</p>
+  <h2>Meet your CareNest AI 🌿</h2>
+  <p class="muted">
+    Get help with family activities, daily planning, reminders and everyday questions.
+  </p>
+
+  <div class="two-columns">
+
+    <div class="quick-card">
+      <h2>🤖 AI Assistant</h2>
+      <p>Ask questions, get suggestions and organise your family's activities.</p>
+      <a href="{{ url_for('assistant_page') }}" class="button">
+        Open AI Assistant →
+      </a>
+    </div>
+
+    <div class="quick-card">
+      <h2>🎙️ AI Voice Agent</h2>
+      <p>Talk to your personal CareNest companion and get help planning your day.</p>
+      <a href="{{ url_for('assistant_page') }}" class="button">
+        Meet your AI Companion →
+      </a>
+      <small class="muted">Voice interaction will be added in the next development step.</small>
+    </div>
+
+  </div>
+</section>
+
+<!-- DAILY SCHEDULE -->
+<section class="panel">
+  <p class="eyebrow">YOUR DAY</p>
+  <h2>📅 My Daily Schedule</h2>
+  <p class="muted">
+    Your personal daily planner will help you organise tasks, appointments,
+    medicine times and important activities.
+  </p>
+
+  <div class="quick-links">
+    <a class="quick-card" href="{{ url_for('assistant_page') }}">
+      <strong>✨ Plan my day</strong>
+      <span>Get help from CareNest AI</span>
+    </a>
+
+    <div class="quick-card">
+      <strong>💊 Health routine</strong>
+      <span>Medicine schedule section coming next</span>
+    </div>
+
+    <div class="quick-card">
+      <strong>⭐ Daily tasks</strong>
+      <span>Organise your priorities</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY FEATURES -->
+<section class="panel">
+  <p class="eyebrow">YOUR FAMILY, CONNECTED</p>
+  <h2>Explore CareNest</h2>
+
+  <div class="quick-links">
+
+    <div class="quick-card">
+      <strong>💬 Family Chat</strong>
+      <span>Private messages, groups and media sharing</span>
+    </div>
+
+    <div class="quick-card">
+      <strong>🗓️ Family Calendar</strong>
+      <span>Birthdays, events and important dates</span>
+    </div>
+
+    <div class="quick-card">
+      <strong>🛒 Grocery Shopping</strong>
+      <span>Shared shopping lists for everyone</span>
+    </div>
+
+    <a class="quick-card" href="{{ url_for('family_tasks') }}">
+    <strong>📋 Family Tasks</strong>
+    <span>Assign and track family activities</span>
+</a>
+
+    <div class="quick-card">
+      <strong>💰 Family Expenses</strong>
+      <span>Manage shared spending</span>
+    </div>
+
+    <div class="quick-card">
+      <strong>📁 Family Documents</strong>
+      <span>Keep important documents organised</span>
+    </div>
+
+    <a class="quick-card" href="{{ url_for('location') }}">
+      <strong>📍 Family Location</strong>
+      <span>Location sharing with permission</span>
+    </a>
+
+    <div class="quick-card">
+      <strong>🚨 Emergency Help</strong>
+      <span>Family emergency alerts</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAMILY MEMBERS -->
+<section class="panel">
+  <p class="eyebrow">YOUR PEOPLE</p>
+  <h2>👨‍👩‍👧‍👦 Family Members</h2>
+
+  {% for member in members %}
+    <div class="list-row">
+      <div>
+        <strong>{{ member.name }}</strong>
+        <span>{{ member.email }}</span>
+      </div>
+
+      <span class="status">
+        {{ 'Sharing location' if member.sharing_enabled else 'Not sharing location' }}
+      </span>
+    </div>
+  {% else %}
+    <p class="muted">No family members found.</p>
+  {% endfor %}
+</section>
+
+{% endblock %}

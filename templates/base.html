@@ -1,0 +1,73 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{% block title %}CareNest{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <a class="brand" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">
+    <span class="brand-icon">♡</span>
+    <span>CareNest</span>
+  </a>
+
+  {% if session.get("user_id") %}
+
+    <nav class="main-nav">
+      {% if session.get("role") == "grandparent" %}
+        <a href="{{ url_for('grandparents_dashboard') }}">🏠 My Home</a>
+      {% else %}
+        <a href="{{ url_for('dashboard') }}">🏠 Home</a>
+        <a href="{{ url_for('manage_grandparents') }}">👵 Our Grandparents</a>
+      {% endif %}
+
+      <a href="{{ url_for('location') }}">📍 Family Location</a>
+      <a href="{{ url_for('settings') }}">⚙️ Settings</a>
+      <a href="{{ url_for('logout') }}" class="nav-logout">Logout</a>
+    </nav>
+
+  {% else %}
+
+    <nav class="main-nav">
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}" class="nav-register">Create Account</a>
+    </nav>
+
+  {% endif %}
+
+</header>
+
+<main class="container">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}" role="alert">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand">♡ CareNest</div>
+  <p>Bringing family care, safety and togetherness into one place.</p>
+  <small>CareNest · Made with care for every generation</small>
+</footer>
+
+</body>
+</html>

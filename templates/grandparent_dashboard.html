@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Home | CareNest{% endblock %}
+
+{% block content %}
+
+<section class="grandparent-welcome">
+    <p class="eyebrow">WELCOME TO CARENEST</p>
+
+    <h1>Hello, {{ session.get("user_name", "Grandparent") }}! ❤️</h1>
+
+    <p>
+        Your family is always with you.
+        Stay happy, healthy and connected.
+    </p>
+</section>
+
+<section class="grandparent-dashboard">
+
+    <div class="grandparent-card medicine-card">
+        <div class="grandparent-icon">💊</div>
+        <h2>My Medicines</h2>
+        <p>Your medicine reminders will appear here.</p>
+        <span class="coming-soon">Medicine reminders coming next</span>
+    </div>
+
+    <div class="grandparent-card help-card">
+        <div class="grandparent-icon">🆘</div>
+        <h2>Need Help?</h2>
+        <p>Contact your family whenever you need help.</p>
+
+        {% for member in family_members %}
+            <p class="family-contact">
+                <strong>{{ member.name }}</strong>
+                <br>
+                <a href="mailto:{{ member.email }}">
+                    Contact Family
+                </a>
+            </p>
+        {% else %}
+            <p>No family contacts available.</p>
+        {% endfor %}
+    </div>
+
+    <div class="grandparent-card family-card">
+        <div class="grandparent-icon">❤️</div>
+        <h2>My Family</h2>
+        <p>Your connected family members.</p>
+
+        {% for member in family_members %}
+            <div class="grandparent-family-member">
+                {% if member.profile_photo %}
+                    <img src="{{ url_for('static', filename=member.profile_photo) }}"
+                         alt="{{ member.name }}">
+                {% else %}
+                    <div class="family-avatar">
+                        {{ member.name[0]|upper }}
+                    </div>
+                {% endif %}
+
+                <strong>{{ member.name }}</strong>
+            </div>
+        {% else %}
+            <p>Your family members will appear here.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}
